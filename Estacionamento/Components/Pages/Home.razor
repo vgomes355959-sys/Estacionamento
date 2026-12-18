@@ -6,52 +6,65 @@
 <div>
     <label>Horas Estacionado</label>
     <br />
-    <input type="number" placeholder="Digite as horas estacionadas" @bind="horasEstacionado" />
+    <input type="number"
+           placeholder="Digite as horas estacionadas"
+           @bind="horasEstacionado" />
 </div>
+
 <br />
 
 <div>
     <label>Minutos Estacionado</label>
     <br />
-    <input type="number" placeholder="Digite as horas estacionadas" @bind="horasEstacionado" />
+    <input type="number"
+           placeholder="Digite os minutos estacionados"
+           @bind="minutosEstacionado" />
 </div>
+
 <br />
 
 <div>
     <label>Valor por Hora</label>
     <br />
-    <input type="number" placeholder="Digite o valor por hora" @bind="valorPorHora" />
+    <input type="number"
+           placeholder="Digite o valor por hora"
+           @bind="valorPorHora" />
 </div>
-<br />
 
+<br />
 
 <button @onclick="Click">Calcular</button>
+
 <br />
-<br /> 
+<br />
 
 <p><strong>Valor Total:</strong> @valorTotal.ToString("C")</p>
 
 @code {
     private double horasEstacionado;
-    private double minutosEstacionado = 0;
-    private double valorPorHora = 0;
+    private double minutosEstacionado;
+    private double valorPorHora;
     private double valorTotal;
 
-    Classes.Estacionamento estac = new Classes.Estacionamento();
+    Estacionamento.Classes.Estacionamento estac =
+        new Estacionamento.Classes.Estacionamento();
 
     void Click()
     {
-
-        if (minutosEstacionado >0)
+        if (minutosEstacionado > 0)
         {
-            valorTotal = estac.CobrarClientes(horasEstacionado,minutosEstacionado, valorPorHora);
+            valorTotal = estac.CobrarClientes(
+                horasEstacionado,
+                minutosEstacionado,
+                valorPorHora
+            );
         }
-
         else
         {
-            valorTotal = estac.CobrarClientes(horasEstacionado, valorPorHora);
+            valorTotal = estac.CobrarClientes(
+                horasEstacionado,
+                valorPorHora
+            );
         }
-
-        valorTotal = estac.CobrarClientes(horasEstacionado, valorPorHora);
     }
 }
